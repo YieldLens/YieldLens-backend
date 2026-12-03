@@ -89,7 +89,7 @@ Improve API visibility by logging incoming HTTP requests with method, route, sta
 
 ---
 
-## #6: Add Jest unit test validating 400 Bad Request on invalid Stellar public key parameter
+## #6: Add Vitest unit test validating 400 Bad Request on invalid Stellar public key parameter
 
 - **Labels**: `complexity:trivial, backend, testing, good first issue`
 
@@ -97,11 +97,11 @@ Improve API visibility by logging incoming HTTP requests with method, route, sta
 
 
 ### Summary
-Ensure route validators correctly reject non-Stellar public key strings (valid keys begin with 'G' and are 56 chars).
+Verify that route validators correctly reject non-Stellar public key strings (valid keys begin with 'G' and are 56 chars).
 
 ### Requirements
-- Write unit test in `test/pools.e2e-spec.ts` testing malformed pool ID input.
-- Verify API returns HTTP 400 with message `"Invalid Stellar address format"`.
+- Write unit test in `tests/` testing malformed pool ID / Stellar address input.
+- Verify API returns HTTP 400 with descriptive validation error message.
 - Ensure test suite passes with `npm test`.
 
 ---
