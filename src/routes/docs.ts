@@ -1,4 +1,5 @@
 import { Router, Request, Response } from 'express';
+import { poolPaths, poolSchemas } from './poolDocs';
 
 const router = Router();
 
@@ -15,6 +16,7 @@ export const openApiSpec = {
       description: 'Local development server',
     },
   ],
+  components: { schemas: poolSchemas },
   paths: {
     '/api/health': {
       get: {
@@ -26,54 +28,7 @@ export const openApiSpec = {
         },
       },
     },
-    '/api/pools': {
-      get: {
-        summary: 'List all indexed liquidity pools with cached TVL, APY, and 24h volume',
-        responses: {
-          '200': {
-            description: 'Array of pool summaries',
-          },
-        },
-      },
-    },
-    '/api/pools/{id}': {
-      get: {
-        summary: 'Get single pool details, reserves, and EMA metrics',
-        parameters: [
-          {
-            name: 'id',
-            in: 'path',
-            required: true,
-            schema: { type: 'string' },
-          },
-        ],
-        responses: {
-          '200': { description: 'Pool details' },
-          '404': { description: 'Pool not found' },
-        },
-      },
-    },
-    '/api/pools/{id}/history': {
-      get: {
-        summary: 'Get historical APY and volume time-series for charting',
-        parameters: [
-          {
-            name: 'id',
-            in: 'path',
-            required: true,
-            schema: { type: 'string' },
-          },
-          {
-            name: 'interval',
-            in: 'query',
-            schema: { type: 'string', enum: ['1h', '24h', '7d'], default: '24h' },
-          },
-        ],
-        responses: {
-          '200': { description: 'Time-series datapoints' },
-        },
-      },
-    },
+    ...poolPaths,
     '/api/positions': {
       get: {
         summary: 'Get active liquidity positions',
