@@ -1,6 +1,6 @@
 import express from 'express';
 import cors from 'cors';
-import morgan from 'morgan';
+import { requestLogger } from './middleware/requestLogger';
 import { config } from './config';
 import healthRouter from './routes/health';
 import positionsRouter from './routes/positions';
@@ -14,11 +14,11 @@ export const app = express();
 const PORT = config.port;
 
 // Middleware
+if (config.nodeEnv !== 'test') {
+  app.use(requestLogger(config.nodeEnv));
+}
 app.use(cors({ origin: config.cors.origin }));
 app.use(express.json());
-if (config.nodeEnv !== 'test') {
-  app.use(morgan('dev'));
-}
 
 // Routes
 app.use('/health', healthRouter);
